@@ -1427,3 +1427,51 @@ test("2026-11-27 edition records full-text evidence scope, attribution, and copy
   // No absolute certainty language
   assert.doesNotMatch(block, /已证实|事实证明|必将|一定会|可以确认/);
 });
+
+test("2026-11-30 edition records full-text evidence scope, attribution, and copyright", () => {
+  const block = editionBlock(source(), "2026-11-30");
+  // 8 items total
+  assert.equal((block.match(/^\s{8}id: "20261130-/gm) ?? []).length, 8);
+  assert.equal((block.match(/^\s{8}checkedAt: "2026-11-30"/gm) ?? []).length, 8);
+  assert.equal((block.match(/^\s{8}evidenceLevel: "full_text"/gm) ?? []).length, 8);
+  assert.equal((block.match(/^\s{8}evidenceLevel: "title_only"/gm) ?? []).length, 0);
+  assert.equal((block.match(/^\s{8}tencentSummary:/gm) ?? []).length, 8);
+  assert.equal((block.match(/^\s{8}interpretation:/gm) ?? []).length, 8);
+  assert.equal((block.match(/^\s{8}whyItMatters:/gm) ?? []).length, 8);
+  assert.equal((block.match(/^\s{8}sourceTitle: "/gm) ?? []).length, 8);
+  // Category counts: 4 generative AI, 0 frontier tech, 4 reports/opinions
+  assert.equal((block.match(/^\s{8}category: "生成式 AI"/gm) ?? []).length, 4);
+  assert.equal((block.match(/^\s{8}category: "前沿科技"/gm) ?? []).length, 0);
+  assert.equal((block.match(/^\s{8}category: "报告观点"/gm) ?? []).length, 4);
+  // IDs sequential 01-08
+  assert.deepEqual(
+    [...block.matchAll(/^\s{8}id: "20261130-(\d{2})"/gm)].map((m) => m[1]),
+    ["01", "02", "03", "04", "05", "06", "07", "08"],
+  );
+  // All child source URLs are mp.weixin.qq.com short links and unique
+  const childUrls = [...block.matchAll(/^\s{8}sourceUrl: "([^"]+)"/gm)].map((m) => m[1]);
+  assert.equal(childUrls.length, 8);
+  assert.equal(new Set(childUrls).size, 8);
+  childUrls.forEach((url) => {
+    const parsed = new URL(url);
+    assert.equal(parsed.protocol, "https:");
+    assert.equal(parsed.hostname, "mp.weixin.qq.com");
+    assert.match(url, /^https:\/\/mp\.weixin\.qq\.com\/s\/[A-Za-z0-9_-]+$/);
+  });
+  // Main article URL should point to mid=2650999864
+  assert.match(block, /sourceUrl: "https:\/\/mp\.weixin\.qq\.com\/s\?__biz=MjM5OTE0ODA2MQ==&mid=2650999864/);
+  // Brief-level title, description, evidence note and copyright notice present
+  assert.match(block, /珂的非官方整理：腾讯研究院 AI 速递 20261130/);
+  assert.match(block, /description: "从/);
+  assert.match(block, /本站为非官方整理/);
+  assert.match(block, /版权归原作者/);
+  assert.match(block, /腾讯摘要称/);
+  assert.match(block, /full_text/);
+  // Evidence note must record how the edition was located when the author mirror lagged
+  assert.match(block, /aiexpress/);
+  assert.match(block, /搜狐/);
+  assert.match(block, /大数跨境/);
+  assert.match(block, /浏览器子代理/);
+  // No absolute certainty language
+  assert.doesNotMatch(block, /已证实|事实证明|必将|一定会|可以确认/);
+});
