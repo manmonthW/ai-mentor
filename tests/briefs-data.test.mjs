@@ -1475,3 +1475,187 @@ test("2026-11-30 edition records full-text evidence scope, attribution, and copy
   // No absolute certainty language
   assert.doesNotMatch(block, /已证实|事实证明|必将|一定会|可以确认/);
 });
+
+test("2026-12-01 edition records full-text evidence scope, attribution, and copyright", () => {
+  const block = editionBlock(source(), "2026-12-01");
+  // 9 items total
+  assert.equal((block.match(/^\s{8}id: "20261201-/gm) ?? []).length, 9);
+  assert.equal((block.match(/^\s{8}checkedAt: "2026-12-01"/gm) ?? []).length, 9);
+  assert.equal((block.match(/^\s{8}evidenceLevel: "full_text"/gm) ?? []).length, 9);
+  assert.equal((block.match(/^\s{8}evidenceLevel: "title_only"/gm) ?? []).length, 0);
+  assert.equal((block.match(/^\s{8}tencentSummary:/gm) ?? []).length, 9);
+  assert.equal((block.match(/^\s{8}interpretation:/gm) ?? []).length, 9);
+  assert.equal((block.match(/^\s{8}whyItMatters:/gm) ?? []).length, 9);
+  assert.equal((block.match(/^\s{8}sourceTitle: "/gm) ?? []).length, 9);
+  // Category counts: 6 generative AI, 1 frontier tech, 2 reports/opinions
+  assert.equal((block.match(/^\s{8}category: "生成式 AI"/gm) ?? []).length, 6);
+  assert.equal((block.match(/^\s{8}category: "前沿科技"/gm) ?? []).length, 1);
+  assert.equal((block.match(/^\s{8}category: "报告观点"/gm) ?? []).length, 2);
+  // IDs sequential 01-09
+  assert.deepEqual(
+    [...block.matchAll(/^\s{8}id: "20261201-(\d{2})"/gm)].map((m) => m[1]),
+    ["01", "02", "03", "04", "05", "06", "07", "08", "09"],
+  );
+  // All child source URLs are mp.weixin.qq.com short links and unique
+  const childUrls = [...block.matchAll(/^\s{8}sourceUrl: "([^"]+)"/gm)].map((m) => m[1]);
+  assert.equal(childUrls.length, 9);
+  assert.equal(new Set(childUrls).size, 9);
+  childUrls.forEach((url) => {
+    const parsed = new URL(url);
+    assert.equal(parsed.protocol, "https:");
+    assert.equal(parsed.hostname, "mp.weixin.qq.com");
+    assert.match(url, /^https:\/\/mp\.weixin\.qq\.com\/s\/[A-Za-z0-9_-]+$/);
+  });
+  // Main article URL should point to mid=2650999873
+  assert.match(block, /sourceUrl: "https:\/\/mp\.weixin\.qq\.com\/s\?__biz=MjM5OTE0ODA2MQ==&mid=2650999873/);
+  // Brief-level fields present
+  assert.match(block, /珂的非官方整理：腾讯研究院 AI 速递 20261201/);
+  assert.match(block, /description: "从/);
+  assert.match(block, /本站为非官方整理/);
+  assert.match(block, /版权归原作者/);
+  assert.match(block, /腾讯摘要称/);
+  assert.match(block, /evidenceNote:/);
+  assert.match(block, /aiexpress/);
+  assert.match(block, /浏览器子代理/);
+  assert.match(block, /album_id=3349853949226418182/);
+  // No absolute certainty language
+  assert.doesNotMatch(block, /已证实|事实证明|必将|一定会|可以确认/);
+});
+
+test("2026-12-02 edition records full-text evidence scope, attribution, and copyright", () => {
+  const block = editionBlock(source(), "2026-12-02");
+  // 9 items total
+  assert.equal((block.match(/^\s{8}id: "20261202-/gm) ?? []).length, 9);
+  assert.equal((block.match(/^\s{8}checkedAt: "2026-12-02"/gm) ?? []).length, 9);
+  assert.equal((block.match(/^\s{8}evidenceLevel: "full_text"/gm) ?? []).length, 9);
+  assert.equal((block.match(/^\s{8}evidenceLevel: "title_only"/gm) ?? []).length, 0);
+  assert.equal((block.match(/^\s{8}tencentSummary:/gm) ?? []).length, 9);
+  assert.equal((block.match(/^\s{8}interpretation:/gm) ?? []).length, 9);
+  assert.equal((block.match(/^\s{8}whyItMatters:/gm) ?? []).length, 9);
+  assert.equal((block.match(/^\s{8}sourceTitle: "/gm) ?? []).length, 9);
+  // Category counts: 4 generative AI, 3 frontier tech, 2 reports/opinions
+  assert.equal((block.match(/^\s{8}category: "生成式 AI"/gm) ?? []).length, 4);
+  assert.equal((block.match(/^\s{8}category: "前沿科技"/gm) ?? []).length, 3);
+  assert.equal((block.match(/^\s{8}category: "报告观点"/gm) ?? []).length, 2);
+  // IDs sequential 01-09
+  assert.deepEqual(
+    [...block.matchAll(/^\s{8}id: "20261202-(\d{2})"/gm)].map((m) => m[1]),
+    ["01", "02", "03", "04", "05", "06", "07", "08", "09"],
+  );
+  // All child source URLs are mp.weixin.qq.com short links and unique
+  const childUrls = [...block.matchAll(/^\s{8}sourceUrl: "([^"]+)"/gm)].map((m) => m[1]);
+  assert.equal(childUrls.length, 9);
+  assert.equal(new Set(childUrls).size, 9);
+  childUrls.forEach((url) => {
+    const parsed = new URL(url);
+    assert.equal(parsed.protocol, "https:");
+    assert.equal(parsed.hostname, "mp.weixin.qq.com");
+    assert.match(url, /^https:\/\/mp\.weixin\.qq\.com\/s\/[A-Za-z0-9_-]+$/);
+  });
+  // Main article URL should point to mid=2650999900
+  assert.match(block, /sourceUrl: "https:\/\/mp\.weixin\.qq\.com\/s\?__biz=MjM5OTE0ODA2MQ==&mid=2650999900/);
+  // Brief-level fields present
+  assert.match(block, /珂的非官方整理：腾讯研究院 AI 速递 20261202/);
+  assert.match(block, /description: "从/);
+  assert.match(block, /本站为非官方整理/);
+  assert.match(block, /版权归原作者/);
+  assert.match(block, /腾讯摘要称/);
+  assert.match(block, /evidenceNote:/);
+  assert.match(block, /aiexpress/);
+  assert.match(block, /浏览器子代理/);
+  assert.match(block, /无缺期/);
+  // No absolute certainty language
+  assert.doesNotMatch(block, /已证实|事实证明|必将|一定会|可以确认/);
+});
+
+test("2026-12-03 edition records full-text evidence scope, attribution, and copyright", () => {
+  const block = editionBlock(source(), "2026-12-03");
+  // 9 items total
+  assert.equal((block.match(/^\s{8}id: "20261203-/gm) ?? []).length, 9);
+  assert.equal((block.match(/^\s{8}checkedAt: "2026-12-03"/gm) ?? []).length, 9);
+  assert.equal((block.match(/^\s{8}evidenceLevel: "full_text"/gm) ?? []).length, 9);
+  assert.equal((block.match(/^\s{8}evidenceLevel: "title_only"/gm) ?? []).length, 0);
+  assert.equal((block.match(/^\s{8}tencentSummary:/gm) ?? []).length, 9);
+  assert.equal((block.match(/^\s{8}interpretation:/gm) ?? []).length, 9);
+  assert.equal((block.match(/^\s{8}whyItMatters:/gm) ?? []).length, 9);
+  assert.equal((block.match(/^\s{8}sourceTitle: "/gm) ?? []).length, 9);
+  // Category counts: 5 generative AI, 3 frontier tech, 1 reports/opinions
+  assert.equal((block.match(/^\s{8}category: "生成式 AI"/gm) ?? []).length, 5);
+  assert.equal((block.match(/^\s{8}category: "前沿科技"/gm) ?? []).length, 3);
+  assert.equal((block.match(/^\s{8}category: "报告观点"/gm) ?? []).length, 1);
+  // IDs sequential 01-09
+  assert.deepEqual(
+    [...block.matchAll(/^\s{8}id: "20261203-(\d{2})"/gm)].map((m) => m[1]),
+    ["01", "02", "03", "04", "05", "06", "07", "08", "09"],
+  );
+  // All child source URLs are mp.weixin.qq.com short links and unique
+  const childUrls = [...block.matchAll(/^\s{8}sourceUrl: "([^"]+)"/gm)].map((m) => m[1]);
+  assert.equal(childUrls.length, 9);
+  assert.equal(new Set(childUrls).size, 9);
+  childUrls.forEach((url) => {
+    const parsed = new URL(url);
+    assert.equal(parsed.protocol, "https:");
+    assert.equal(parsed.hostname, "mp.weixin.qq.com");
+    assert.match(url, /^https:\/\/mp\.weixin\.qq\.com\/s\/[A-Za-z0-9_-]+$/);
+  });
+  // Main article URL should point to mid=2650999920
+  assert.match(block, /sourceUrl: "https:\/\/mp\.weixin\.qq\.com\/s\?__biz=MjM5OTE0ODA2MQ==&mid=2650999920/);
+  // Brief-level fields present
+  assert.match(block, /珂的非官方整理：腾讯研究院 AI 速递 20261203/);
+  assert.match(block, /description: "从/);
+  assert.match(block, /本站为非官方整理/);
+  assert.match(block, /版权归原作者/);
+  assert.match(block, /腾讯摘要称/);
+  assert.match(block, /evidenceNote:/);
+  assert.match(block, /aiexpress/);
+  assert.match(block, /浏览器子代理/);
+  assert.match(block, /activity-name/);
+  // No absolute certainty language
+  assert.doesNotMatch(block, /已证实|事实证明|必将|一定会|可以确认/);
+});
+
+test("2026-12-04 edition records full-text evidence scope, attribution, and copyright", () => {
+  const block = editionBlock(source(), "2026-12-04");
+  // 10 items total
+  assert.equal((block.match(/^\s{8}id: "20261204-/gm) ?? []).length, 10);
+  assert.equal((block.match(/^\s{8}checkedAt: "2026-12-04"/gm) ?? []).length, 10);
+  assert.equal((block.match(/^\s{8}evidenceLevel: "full_text"/gm) ?? []).length, 10);
+  assert.equal((block.match(/^\s{8}evidenceLevel: "title_only"/gm) ?? []).length, 0);
+  assert.equal((block.match(/^\s{8}tencentSummary:/gm) ?? []).length, 10);
+  assert.equal((block.match(/^\s{8}interpretation:/gm) ?? []).length, 10);
+  assert.equal((block.match(/^\s{8}whyItMatters:/gm) ?? []).length, 10);
+  assert.equal((block.match(/^\s{8}sourceTitle: "/gm) ?? []).length, 10);
+  // Category counts: 4 generative AI, 4 frontier tech, 2 reports/opinions
+  assert.equal((block.match(/^\s{8}category: "生成式 AI"/gm) ?? []).length, 4);
+  assert.equal((block.match(/^\s{8}category: "前沿科技"/gm) ?? []).length, 4);
+  assert.equal((block.match(/^\s{8}category: "报告观点"/gm) ?? []).length, 2);
+  // IDs sequential 01-10
+  assert.deepEqual(
+    [...block.matchAll(/^\s{8}id: "20261204-(\d{2})"/gm)].map((m) => m[1]),
+    ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10"],
+  );
+  // All child source URLs are mp.weixin.qq.com short links and unique
+  const childUrls = [...block.matchAll(/^\s{8}sourceUrl: "([^"]+)"/gm)].map((m) => m[1]);
+  assert.equal(childUrls.length, 10);
+  assert.equal(new Set(childUrls).size, 10);
+  childUrls.forEach((url) => {
+    const parsed = new URL(url);
+    assert.equal(parsed.protocol, "https:");
+    assert.equal(parsed.hostname, "mp.weixin.qq.com");
+    assert.match(url, /^https:\/\/mp\.weixin\.qq\.com\/s\/[A-Za-z0-9_-]+$/);
+  });
+  // Main article URL should point to mid=2650999925
+  assert.match(block, /sourceUrl: "https:\/\/mp\.weixin\.qq\.com\/s\?__biz=MjM5OTE0ODA2MQ==&mid=2650999925/);
+  // Brief-level fields present
+  assert.match(block, /珂的非官方整理：腾讯研究院 AI 速递 20261204/);
+  assert.match(block, /description: "从/);
+  assert.match(block, /本站为非官方整理/);
+  assert.match(block, /版权归原作者/);
+  assert.match(block, /腾讯摘要称/);
+  assert.match(block, /evidenceNote:/);
+  assert.match(block, /aiexpress/);
+  assert.match(block, /浏览器子代理/);
+  assert.match(block, /共 10 条/);
+  // No absolute certainty language
+  assert.doesNotMatch(block, /已证实|事实证明|必将|一定会|可以确认/);
+});
