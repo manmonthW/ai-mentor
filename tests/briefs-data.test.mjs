@@ -1659,3 +1659,62 @@ test("2026-12-04 edition records full-text evidence scope, attribution, and copy
   // No absolute certainty language
   assert.doesNotMatch(block, /已证实|事实证明|必将|一定会|可以确认/);
 });
+
+
+// 2026-12-07 ~ 2026-12-14 六期补齐：逐期校验条目数、分类计数、ID 连续性、子链接唯一性、主文 mid 与措辞口径。
+const december2026Editions = [
+  { date: "2026-12-07", itemCount: 10, gen: 1, frontier: 3, report: 6, mid: "2650999942" },
+  { date: "2026-12-08", itemCount: 9, gen: 1, frontier: 3, report: 5, mid: "2650999949" },
+  { date: "2026-12-09", itemCount: 8, gen: 3, frontier: 3, report: 2, mid: "2650999966" },
+  { date: "2026-12-10", itemCount: 10, gen: 5, frontier: 4, report: 1, mid: "2650999985" },
+  { date: "2026-12-11", itemCount: 8, gen: 5, frontier: 2, report: 1, mid: "2651000002" },
+  { date: "2026-12-14", itemCount: 9, gen: 2, frontier: 4, report: 3, mid: "2651000045" },
+];
+
+for (const edition of december2026Editions) {
+  const { date, itemCount, gen, frontier, report, mid } = edition;
+  const compact = date.replaceAll("-", "");
+  const expectedIds = Array.from({ length: itemCount }, (_, i) => String(i + 1).padStart(2, "0"));
+
+  test(`${date} edition records full-text evidence scope, attribution, and copyright`, () => {
+    const block = editionBlock(source(), date);
+    assert.equal((block.match(new RegExp(`^\\s{8}id: "${compact}-`, "gm")) ?? []).length, itemCount);
+    assert.equal((block.match(new RegExp(`^\\s{8}checkedAt: "${date}"`, "gm")) ?? []).length, itemCount);
+    assert.equal((block.match(/^\s{8}evidenceLevel: "full_text"/gm) ?? []).length, itemCount);
+    assert.equal((block.match(/^\s{8}evidenceLevel: "title_only"/gm) ?? []).length, 0);
+    assert.equal((block.match(/^\s{8}tencentSummary:/gm) ?? []).length, itemCount);
+    assert.equal((block.match(/^\s{8}interpretation:/gm) ?? []).length, itemCount);
+    assert.equal((block.match(/^\s{8}whyItMatters:/gm) ?? []).length, itemCount);
+    assert.equal((block.match(/^\s{8}sourceTitle: "/gm) ?? []).length, itemCount);
+
+    assert.equal((block.match(/^\s{8}category: "生成式 AI"/gm) ?? []).length, gen);
+    assert.equal((block.match(/^\s{8}category: "前沿科技"/gm) ?? []).length, frontier);
+    assert.equal((block.match(/^\s{8}category: "报告观点"/gm) ?? []).length, report);
+
+    assert.deepEqual(
+      [...block.matchAll(new RegExp(`^\\s{8}id: "${compact}-(\\d{2})"`, "gm"))].map((m) => m[1]),
+      expectedIds
+    );
+
+    const childUrls = [...block.matchAll(/^\s{8}sourceUrl: "([^"]+)"/gm)].map((m) => m[1]);
+    assert.equal(childUrls.length, itemCount);
+    assert.equal(new Set(childUrls).size, itemCount);
+    childUrls.forEach((url) => {
+      assert.match(url, /^https:\/\/mp\.weixin\.qq\.com\/s\/[A-Za-z0-9_-]+$/);
+    });
+
+    assert.match(block, /sourceUrl: "https:\/\/mp\.weixin\.qq\.com\/s\?__biz=MjM5OTE0ODA2MQ==&mid=/);
+    assert.match(block, new RegExp(`mid=${mid}`));
+    assert.ok(block.includes(`珂的非官方整理：腾讯研究院 AI 速递 ${compact}`));
+    assert.match(block, /description: "从/);
+    assert.match(block, /本站为非官方整理/);
+    assert.match(block, /版权归原作者/);
+    assert.match(block, /腾讯摘要称/);
+    assert.match(block, /evidenceNote:/);
+    assert.match(block, /aiexpress/);
+    assert.match(block, /浏览器子代理/);
+    assert.match(block, new RegExp(`共 ${itemCount} 条`));
+
+    assert.doesNotMatch(block, /已证实|事实证明|必将|一定会|可以确认/);
+  });
+}
