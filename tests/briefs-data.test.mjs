@@ -1661,7 +1661,7 @@ test("2026-12-04 edition records full-text evidence scope, attribution, and copy
 });
 
 
-// 2026-12-07 ~ 2026-12-15 七期补齐：逐期校验条目数、分类计数、ID 连续性、子链接唯一性、主文 mid 与措辞口径。
+// 2026-12-07 ~ 2026-12-16 八期补齐：逐期校验条目数、分类计数、ID 连续性、子链接唯一性、主文 mid 与措辞口径。
 const december2026Editions = [
   { date: "2026-12-07", itemCount: 10, gen: 1, frontier: 3, report: 6, mid: "2650999942" },
   { date: "2026-12-08", itemCount: 9, gen: 1, frontier: 3, report: 5, mid: "2650999949" },
@@ -1670,6 +1670,7 @@ const december2026Editions = [
   { date: "2026-12-11", itemCount: 8, gen: 5, frontier: 2, report: 1, mid: "2651000002" },
   { date: "2026-12-14", itemCount: 9, gen: 2, frontier: 4, report: 3, mid: "2651000045" },
   { date: "2026-12-15", itemCount: 8, gen: 7, frontier: 0, report: 1, mid: "2651000053" },
+  { date: "2026-12-16", itemCount: 9, gen: 6, frontier: 1, report: 2, mid: "2651000063" },
 ];
 
 for (const edition of december2026Editions) {
