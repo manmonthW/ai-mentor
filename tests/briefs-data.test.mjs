@@ -1672,6 +1672,7 @@ const december2026Editions = [
   { date: "2026-12-15", itemCount: 8, gen: 7, frontier: 0, report: 1, mid: "2651000053" },
   { date: "2026-12-16", itemCount: 9, gen: 6, frontier: 1, report: 2, mid: "2651000063" },
   { date: "2026-12-17", itemCount: 9, gen: 5, frontier: 2, report: 2, mid: "2651000074" },
+  { date: "2026-12-18", itemCount: 10, gen: 8, frontier: 1, report: 1, mid: "2651000088" },
 ];
 
 for (const edition of december2026Editions) {
